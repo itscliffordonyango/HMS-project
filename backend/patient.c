@@ -72,28 +72,6 @@ void viewPatients() {
     pauseScreen();  // Allow the user to read before returning to the menu
 }
 
-// Function to delete a patient by ID
-void deletePatient(int id) {
-    Patient p;
-    FILE *fp = fopen("data/patients.txt", "r");  // Open the file in read mode
-    FILE *temp = fopen("data/temp.txt", "w");  // Temporary file to store data
-#include <stdio.h>
-#include <string.h>
-#include "patient.h"
-
-/*void add_patient(const char *id, const char *name, const char *age, const char *gender, const char *diagnosis) {
-    FILE *fp = fopen("data/patients.txt", "a");
-    if (fp == NULL) {
-        printf("Error opening patients file.\n");
-        return;
-    }
-
-    fprintf(fp, "%s,%s,%s,%s,%s\n", id, name, age, gender, diagnosis);
-    fclose(fp);
-
-    printf("Patient added successfully.\n");
-} */
-
 void add_patient(const char *id, const char *name, const char *age, const char *gender, const char *diagnosis) {
     FILE *fp = fopen("data/patients.txt", "a");
     if (fp == NULL) {
@@ -107,7 +85,11 @@ void add_patient(const char *id, const char *name, const char *age, const char *
     printf("Patient added successfully.\n");
 }
 
-
+// Function to delete a patient by ID
+void deletePatient(int id) {
+    Patient p;
+    FILE *fp = fopen("data/patients.txt", "r");  // Open the file in read mode
+    FILE *temp = fopen("data/temp.txt", "w");  // Temporary file to store data
     if (fp == NULL || temp == NULL) {
         printf("Error opening file.\n");
         return;

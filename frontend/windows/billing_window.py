@@ -1,6 +1,9 @@
 # windows/billing_window.py
 import tkinter as tk
 from tkinter import messagebox, simpledialog
+from pathlib import Path
+
+BILL_FILE = str(Path(__file__).resolve().parents[2] / "backend" / "data" / "bills.txt")
 
 class BillingWindow:
     def __init__(self, root):
@@ -21,7 +24,7 @@ class BillingWindow:
     def view_bills(self):
         self.text_area.delete("1.0", tk.END)
         try:
-            with open("data/bills.txt", "r") as file:
+            with open(BILL_FILE, "r") as file:
                 lines = file.readlines()
                 if not lines:
                     self.text_area.insert(tk.END, "No billing records found.\n")
@@ -39,7 +42,7 @@ class BillingWindow:
         date = simpledialog.askstring("Input", "Date (YYYY-MM-DD):")
 
         if bill_id and patient and amount and date:
-            with open("data/bills.txt", "a") as file:
+            with open(BILL_FILE, "a") as file:
                 file.write(f"{bill_id},{patient},{amount},{date}\n")
             messagebox.showinfo("Success", "Bill added successfully.")
             self.view_bills()
@@ -53,9 +56,9 @@ class BillingWindow:
 
         found = False
         try:
-            with open("data/bills.txt", "r") as file:
+            with open(BILL_FILE, "r") as file:
                 lines = file.readlines()
-            with open("data/bills.txt", "w") as file:
+            with open(BILL_FILE, "w") as file:
                 for line in lines:
                     if not line.startswith(f"{bill_id},"):
                         file.write(line)

@@ -1,6 +1,9 @@
 # windows/appointment_window.py
 import tkinter as tk
 from tkinter import messagebox, simpledialog
+from pathlib import Path
+
+APPOINTMENT_FILE = str(Path(__file__).resolve().parents[2] / "backend" / "data" / "appointments.txt")
 
 class AppointmentWindow:
     def __init__(self, root):
@@ -21,7 +24,7 @@ class AppointmentWindow:
     def view_appointments(self):
         self.text_area.delete("1.0", tk.END)
         try:
-            with open("data/appointments.txt", "r") as file:
+            with open(APPOINTMENT_FILE, "r") as file:
                 lines = file.readlines()
                 if not lines:
                     self.text_area.insert(tk.END, "No appointments found.\n")
@@ -39,7 +42,7 @@ class AppointmentWindow:
         date = simpledialog.askstring("Input", "Date (YYYY-MM-DD):")
 
         if appt_id and patient and doctor and date:
-            with open("data/appointments.txt", "a") as file:
+            with open(APPOINTMENT_FILE, "a") as file:
                 file.write(f"{appt_id},{patient},{doctor},{date}\n")
             messagebox.showinfo("Success", "Appointment added.")
             self.view_appointments()
@@ -53,9 +56,9 @@ class AppointmentWindow:
 
         found = False
         try:
-            with open("data/appointments.txt", "r") as file:
+            with open(APPOINTMENT_FILE, "r") as file:
                 lines = file.readlines()
-            with open("data/appointments.txt", "w") as file:
+            with open(APPOINTMENT_FILE, "w") as file:
                 for line in lines:
                     if not line.startswith(f"{appt_id},"):
                         file.write(line)

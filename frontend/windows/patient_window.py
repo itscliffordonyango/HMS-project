@@ -1,9 +1,10 @@
 import tkinter as tk
 from tkinter import messagebox, simpledialog
 import os
+from pathlib import Path
 from backend_interface import call_backend
 
-PATIENT_FILE = "data/patients.txt"
+PATIENT_FILE = str(Path(__file__).resolve().parents[2] / "backend" / "data" / "patients.txt")
 
 class PatientWindow:
     def __init__(self, root):
